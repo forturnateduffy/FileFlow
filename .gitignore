@@ -1,0 +1,26 @@
+# OpenHarmony / Hvigor build outputs
+.hvigor/
+.idea/
+node_modules/
+oh_modules/
+**/build/
+**/.preview/
+local.properties
+*.p12
+*.cer
+*.p7b
+*.csr
+*.key
+*.pem
+.signing/
+artifacts/signing/
+
+# Tooling
+tests/build/
+tests/node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local submission scratch files
+.submission-tmp/

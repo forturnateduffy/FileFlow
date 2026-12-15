@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "FileFlow 智能文件管家主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "智能文件管理与存储分析"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "FileFlow"
+    },
+    {
+      "name": "form_label",
+      "value": "FileFlow 最近文件"
+    },
+    {
+      "name": "form_desc",
+      "value": "显示最近访问的文件，点按可打开 FileFlow"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "forms": [
+    {
+      "name": "recent_files",
+      "description": "$string:form_desc",
+      "src": "./ets/widget/pages/RecentFilesCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDefault": true,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*4",
+      "supportDimensions": [
+        "2*4"
+      ]
+    }
+  ]
+}

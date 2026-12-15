@@ -1,0 +1,9 @@
+{
+  "license": "Apache-2.0",
+  "author": "FileFlow Team",
+  "name": "entry",
+  "description": "FileFlow 智能文件管家 entry 模块",
+  "main": "",
+  "version": "1.0.0",
+  "dependencies": {}
+}

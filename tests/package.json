@@ -1,0 +1,14 @@
+{
+  "name": "fileflow-core-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js tests for the platform-neutral FileFlow core",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test core.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.50",
+    "typescript": "5.4.5"
+  }
+}

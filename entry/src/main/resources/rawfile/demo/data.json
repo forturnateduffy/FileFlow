@@ -1,0 +1,15 @@
+{
+  "project": "FileFlow",
+  "version": "1.0.0",
+  "platform": "OpenHarmony 5.0.0 (API 12)",
+  "categories": [
+    "图片",
+    "视频",
+    "音频",
+    "文档",
+    "压缩包",
+    "其他"
+  ],
+  "privacy": "所有智能分析均在本地完成",
+  "generatedForDemo": true
+}
