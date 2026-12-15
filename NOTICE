@@ -1,0 +1,33 @@
+FileFlow 智能文件管家
+Copyright (c) 2026 FileFlow Team
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components / files
+==============================
+
+1. Hvigor wrapper startup files
+   Files:
+     - hvigorw
+     - hvigorw.bat
+     - hvigor/hvigor-wrapper.js
+   Source: OpenHarmony applications_app_samples (Hvigor wrapper files).
+   Copyright (c) 2024 Huawei Device Co., Ltd.
+   License: Apache License, Version 2.0 (where indicated by the upstream file
+   header / upstream repository).
+
+2. Build tooling (not included in this repository, not packaged in the app)
+   - Hvigor 3.0.2 and @ohos/hvigor-ohos-plugin 3.0.2: downloaded from Huawei's
+     @ohos npm registry; distributed under the HUAWEI DevEco software license
+     ("SEE LICENSE IN LICENSE.txt" in the npm packages).
+   - OpenHarmony SDK 5.0.0.71 (API 12): subject to its own licenses and NOTICE
+     files; the SDK is not included in this repository or submission archive.
+   - Node.js, pnpm, TypeScript, @types/node, OpenJDK: not included in this
+     repository; see their respective licenses.
+
+3. Application runtime
+   The FileFlow app itself does not bundle third-party runtime libraries.
+   Icons, the app icon and demo PNG/WAV/PDF/ZIP/text files were generated
+   locally by scripts/generate-assets.mjs.
+
+See docs/第三方依赖与参考资料说明.md for details and references.
