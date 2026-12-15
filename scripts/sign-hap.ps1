@@ -3,7 +3,8 @@ param(
     [string]$UnsignedHap = '',
     [string]$SignedHap = '',
     [string]$DeviceUdid = '0000000000000000000000000000000000000000000000000000000000000000',
-    [string]$BundleName = 'com.fileflow.smartmanager'
+    [string]$BundleName = 'com.fileflow.smartmanager',
+    [string]$StorePassword = $env:OPENHARMONY_TEST_KEYSTORE_PASSWORD
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
@@ -25,7 +26,12 @@ $signTool = Join-Path $libDir 'hap-sign-tool.jar'
 $keystore = Join-Path $libDir 'OpenHarmony.p12'
 $profileCert = Join-Path $libDir 'OpenHarmonyProfileDebug.pem'
 $profileTemplate = Join-Path $libDir 'UnsgnedDebugProfileTemplate.json'
-$storePassword = '123456' # Public OpenHarmony SDK test keystore password, not a user secret.
+
+# The SDK includes a public test keystore. Its password is still supplied from
+# the environment or a parameter instead of being stored in this repository.
+if ([string]::IsNullOrWhiteSpace($StorePassword)) {
+    throw 'StorePassword is required. Set OPENHARMONY_TEST_KEYSTORE_PASSWORD to the public OpenHarmony SDK test keystore password, or pass -StorePassword.'
+}
 
 $javaHome = $env:JAVA_HOME
 $java = 'java.exe'

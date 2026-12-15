@@ -14,6 +14,10 @@ local.properties
 *.pem
 .signing/
 artifacts/signing/
+# Device-bound debug packages contain a personal device UDID and must never be
+# committed or included in a submission archive.
+artifacts/*signed-device*.hap
+artifacts/*-device*.hap
 
 # Tooling
 tests/build/

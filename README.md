@@ -5,6 +5,13 @@
 > 目标平台：OpenHarmony 5.0.0 Release（API 12，SDK 5.0.0.71）  
 > 技术栈：ArkTS、ArkUI、Stage 模型、Hvigor 3.0.2、OpenHarmony Form 服务卡片  
 > 构建日期：2026-12-15
+>
+> **交付状态更新（2026-12-15 23:07，Asia/Shanghai）：真机安装被拒。** 已检测到一台
+> HUAWEI MatePad Air（OpenHarmony 7.0.0.130，API 26），使用设备真实调试 UDID 重新签名并
+> 通过本地验签后，安装返回 `code:9568257 error: fail to verify pkcs7 file`，应用未安装，
+> 因此仍**没有真机运行验证、运行截图或演示视频**。完整证据见
+> [真机安装与验证记录](docs/真机安装与验证记录.md)，赛题要求对照见
+> [官方赛题要求对照与限制说明](docs/官方赛题要求对照与限制说明.md)。
 
 FileFlow 是一个界面简洁、蓝白主题、本地优先的 OpenHarmony 文件管理应用。它提供真实文件系统上的浏览、新建、重命名、复制、移动、删除、分享、导入、搜索、分类、存储分析、收藏、最近访问和文件整理建议，并附带一个可编译的“最近文件”服务卡片。
 
@@ -21,10 +28,11 @@ FileFlow 是一个界面简洁、蓝白主题、本地优先的 OpenHarmony 文�
 | HAP 签名与验签 | **已实测成功** | 使用 SDK 自带 OpenHarmony 测试密钥签名，`hap-sign-tool verify-app` 返回 `verify-app success` |
 | 核心逻辑测试 | **20 / 20 通过** | Node.js 测试直接执行应用的核心 TypeScript 引擎（同一份源码，经 `FileSystemAdapter` 适配）；结果见 [功能测试报告](docs/功能测试报告.md)、[原始输出](docs/test-output.txt) |
 | 服务卡片编译 | **已实测成功** | `RecentFilesFormAbility` 为 `form` 类型扩展，HAP 内已包含 `ets/widgets.abc`，详见测试报告 |
-| 真机 / 模拟器运行 | **未验证** | 当前环境没有可用 OpenHarmony 设备或模拟器；`hdc list targets` 实际输出为 `[Empty]` |
-| 真机安装、系统文件选择器、分享、服务卡片渲染 | **未验证** | 这些能力依赖真实系统服务，已实现但未在设备上运行；不能把“已编译”表述为“已实机验证” |
+| 真机安装 | **安装失败** | 2026-12-15 23:07 使用真实设备 UDID 重签并 `verify-app success`，安装返回 `9568257 fail to verify pkcs7 file`；应用未安装，未执行启动 |
+| 真机运行、系统文件选择器、分享、服务卡片渲染 | **未验证** | 因安装被拒无法运行；这些能力依赖真实系统服务，不能把“已编译”表述为“已实机验证” |
 | HarmonyOS 商用签名 / 上架 | **未执行** | 无 Huawei 账号、DevEco Studio 和商用 SDK；不适用于 HarmonyOS 商用设备的安装分发 |
 | 跨设备分布式文件管理 | **未实现** | 没有设备与验证条件，不把它描述为已完成能力 |
+| 演示视频 | **未录制** | 应用尚未在真机上运行，无法录制真机演示；讲解稿与脚本已准备 |
 
 > 关于“元服务”：本作品在 OpenHarmony 开源 SDK 工具链中交付的是 **Stage 模型应用 HAP + 服务卡片（FormExtensionAbility）**。这不等同于在 HarmonyOS 商用 SDK / AppGallery Connect 上架并通过审核的原子化服务。若赛事要求提交 HarmonyOS 原子化服务，还需在 DevEco Studio + HarmonyOS SDK 中迁移并完成 AGC 签名上架流程。本项目没有把未完成的分布式或商用元服务能力说成已完成。
 
@@ -82,7 +90,7 @@ FileFlow 是一个界面简洁、蓝白主题、本地优先的 OpenHarmony 文�
 - 提供 `RecentFilesFormAbility`（`type: form`）与 ArkTS 卡片 `RecentFilesCard`。
 - 卡片显示最近 3 个文件名及记录数，点击打开 FileFlow。
 - 数据来自本机偏好存储；由系统卡片更新周期触发刷新。
-- 已编译进入 HAP，但未在真实桌面验证（无设备）。
+- 已编译进入 HAP，但应用未安装成功，未在真实桌面验证。
 
 ### 2.7 响应式布局
 - `deviceTypes` 为 `default`（OpenHarmony 手机形态）和 `tablet`，兼顾宽屏。
@@ -147,10 +155,11 @@ npm test
 
 ```powershell
 Set-Location E:\HarmonyCompetition\FileFlow
+$env:OPENHARMONY_TEST_KEYSTORE_PASSWORD = '<OpenHarmony SDK 公开测试密钥库口令>'
 .\scripts\sign-hap.ps1
 ```
 
-脚本使用 OpenHarmony SDK 自带的**公开测试密钥**（`OpenHarmony.p12`，默认口令为公开测试口令）签名，并执行 `verify-app`。默认生成的 debug profile 使用占位 UDID
+脚本使用 OpenHarmony SDK 自带的**公开测试密钥**（`OpenHarmony.p12`）签名，并执行 `verify-app`；密钥库口令只从参数或环境变量读取，不在仓库中保存。默认生成的 debug profile 使用占位 UDID
 `0000000000000000000000000000000000000000000000000000000000000000`，仅用于证明签名流程和验签成功，**不能直接安装到普通正式设备**。如果要在自己的 OpenHarmony 设备上调试，请使用设备的真实 UDID 重新运行脚本：
 
 ```powershell
@@ -158,6 +167,10 @@ Set-Location E:\HarmonyCompetition\FileFlow
 ```
 
 或者把工程导入 DevEco Studio，使用 DevEco 自动签名 / 你的开发者证书重新构建。
+
+> **2026-12-15 23:07 实测：** 已用 HUAWEI MatePad Air 的真实 UDID 重签且本地验签成功，但安装返回
+> `code:9568257 error: fail to verify pkcs7 file`，未安装成功。重签包和真实 UDID 均不进入提交包，
+> 记录见 [真机安装与验证记录](docs/真机安装与验证记录.md)。
 
 ---
 
@@ -247,12 +260,15 @@ FileFlow/
 | 环境配置与部署说明 | [docs/环境配置与部署说明.md](docs/环境配置与部署说明.md) |
 | 功能测试报告 | [docs/功能测试报告.md](docs/功能测试报告.md) |
 | 作品创新点说明 | [docs/作品创新点说明.md](docs/作品创新点说明.md) |
+| 作品介绍 | [docs/作品介绍.md](docs/作品介绍.md) |
+| 官方赛题要求对照与限制说明 | [docs/官方赛题要求对照与限制说明.md](docs/官方赛题要求对照与限制说明.md) |
+| 真机安装与验证记录 | [docs/真机安装与验证记录.md](docs/真机安装与验证记录.md) |
 | 演示视频讲解稿及录制步骤 | [docs/演示视频讲解稿及录制步骤.md](docs/演示视频讲解稿及录制步骤.md) |
 | AI 辅助开发说明 | [docs/AI辅助开发说明.md](docs/AI辅助开发说明.md) |
 | 第三方依赖与参考资料 | [docs/第三方依赖与参考资料说明.md](docs/第三方依赖与参考资料说明.md) |
 | 构建与签名实测记录 | [docs/构建与签名实测记录.md](docs/构建与签名实测记录.md) |
 | 提交材料清单 | [docs/提交材料清单.md](docs/提交材料清单.md) |
-| 最终提交压缩包 | 见项目根目录的 `FileFlow-1.0.0-submission.zip`（生成于提交阶段） |
+| 最终提交压缩包 | [FileFlow-1.0.0-submission.zip](FileFlow-1.0.0-submission.zip) |
 
 ### 已生成 HAP 的 SHA-256（构建日期 2026-12-15）
 
@@ -271,7 +287,7 @@ HAP 清单核对（实际解包）：`bundleName=com.fileflow.smartmanager`、`v
 - **测试边界**：Node.js 测试执行的是与 App 相同的平台无关核心源码，但用 Node.js 文件系统替代了 `@ohos.file.fs`；因此它证明的是**操作规则和算法**，不等同于系统 API 运行验证。系统选择器、权限持久化、服务卡片、分享、偏好存储与真实设备的文件系统行为仍需真机/模拟器测试。
 - **静态编译**：ArkTS 编译成功；有 3 条 `ohos.permission.FILE_ACCESS_PERSIST` 的编译期提示（Manifest 实际已声明该权限，见测试报告）和 1 条未配置 signingConfig 的提示（因为签名由后置脚本完成）。
 - **HAP 验签**：`hap-sign-tool verify-app` 实际返回 `verify-app success`。
-- **设备验证**：`hdc list targets` 返回 `[Empty]`，因此没有实机运行、安装截图或真机性能数据；本仓库没有伪造任何运行截图或真机测试记录。
+- **设备验证**：2026-12-15 23:07 检测到 HUAWEI MatePad Air（API 26）；使用真实 UDID 重签成功，但安装被拒（`fail to verify pkcs7 file`），应用未安装，因此没有实机运行、安装截图或真机性能数据；本仓库没有伪造任何运行截图或真机测试记录。20 项核心测试在本轮复查中再次执行并通过（2026-12-15）。
 
 详细用例对照、失败边界和真机复测清单见 [功能测试报告](docs/功能测试报告.md)。
 
@@ -280,7 +296,10 @@ HAP 清单核对（实际解包）：`bundleName=com.fileflow.smartmanager`、`v
 ## 8. 已知限制与后续工作
 
 ### 8.1 未验证 / 未完成
-- 无 OpenHarmony 设备或模拟器：**UI 首次运行、系统文件选择器、URI 权限持久化、分享、服务卡片、启动性能均未经真机验证。**
+- 真机已连接但**安装被拒**：真实 UDID 重签后报 `9568257 fail to verify pkcs7 file`，应用未安装；**UI 首次运行、系统文件选择器、URI 权限持久化、分享、服务卡片、启动性能均未经真机验证**。详见 [真机安装与验证记录](docs/真机安装与验证记录.md)。
+- **演示视频缺失**：没有可运行的真机画面，未录制演示视频；讲解稿保留但不得冒充实机录屏。
+- **官方环境要求未完全满足**：赛题要求使用 OpenHarmony 推荐 IDE（如 DevEco Studio）和 SDK；本项目仅使用 OpenHarmony SDK/Hvigor 命令行构建，当前 DevEco Studio 安装目录缺失，未能执行 DevEco 自动签名。
+- **交付形态**：当前是普通 Stage 应用 HAP + Form 服务卡片，`installationFree=false`，不是真正的原子化元服务；详见 [官方赛题要求对照与限制说明](docs/官方赛题要求对照与限制说明.md)。
 - 外部文件夹持久授权依赖系统能力和 `ohos.permission.FILE_ACCESS_PERSIST`；手机上文件夹选择能力可能不可用，此时应使用“导入外部文件”，界面会给出提示。
 - 服务卡片只读取偏好存储，并按系统更新周期刷新；未实现“App 内写操作后主动 push 刷新所有卡片”，也未在桌面验证尺寸/重绘。
 - HAP 使用公开测试密钥签名，仅做验签证明；不满足 HarmonyOS 商用签名，也不能保证可安装到任何正式设备。
@@ -309,4 +328,4 @@ HAP 清单核对（实际解包）：`bundleName=com.fileflow.smartmanager`、`v
 
 ## 10. 一句话总结
 
-FileFlow 是一套**真正编译成 HAP、核心逻辑有 20 项自动测试通过、签名可验、按授权边界访问文件、隐私优先**的 OpenHarmony 文件管家；由于当前环境没有设备，真机运行、系统选择器/分享/服务卡片行为仍需在最终设备上按测试报告清单复测后再对外宣称完成。
+FileFlow 是一套**真正编译成 HAP、核心逻辑有 20 项自动测试通过、签名可验、按授权边界访问文件、隐私优先**的 OpenHarmony 文件管家；由于真机安装被 PKCS#7 校验拒绝，当前版本尚不能宣称已完成真机运行、演示视频或原子化元服务交付。
